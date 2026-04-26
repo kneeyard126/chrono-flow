@@ -1,0 +1,48 @@
+name: ChronoFlow
+
+options:
+  bundleIdPrefix: com.example
+  createIntermediateGroups: true
+
+settings:
+  base:
+    SWIFT_VERSION: 5.9
+    IPHONEOS_DEPLOYMENT_TARGET: 17.0
+    DEVELOPMENT_ASSET_PATHS: "\"ChronoFlowApp/Resources\""
+
+packages:
+  ChronoFlowDomain:
+    path: ./ChronoFlowDomain
+
+targets:
+  ChronoFlow:
+    type: application
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - path: ChronoFlowApp
+        excludes:
+          - Resources
+      - path: ChronoFlowApp/Resources/Assets.xcassets
+        buildPhase: resources
+    info:
+      path: ChronoFlowApp/Resources/Info.plist
+      properties:
+        CFBundleDisplayName: Chrono Flow
+        UILaunchScreen: {}
+        UIApplicationSupportsIndirectInputEvents: true
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        NSMicrophoneUsageDescription: 使用麦克风来录入每小时回报。
+        NSAppTransportSecurity:
+          NSAllowsArbitraryLoads: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.chronoflow
+        TARGETED_DEVICE_FAMILY: "1"
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        CODE_SIGN_STYLE: Automatic
+        GENERATE_INFOPLIST_FILE: false
+    dependencies:
+      - package: ChronoFlowDomain
+        product: ChronoFlowDomain

@@ -1,0 +1,29 @@
+# macOS
+.DS_Store
+
+# Xcode user state and generated data
+*.xcuserstate
+xcuserdata/
+DerivedData/
+.deriveddata*/
+
+# XcodeGen generated project
+ChronoFlow.xcodeproj/
+
+# Swift Package Manager
+.build/
+.swiftpm/
+
+# Local runtime state
+.tailscale-userspace/
+
+# Secrets and local configuration
+.env
+.env.*
+*.key
+*.pem
+*.p12
+
+# Python helper caches
+__pycache__/
+*.py[cod]
